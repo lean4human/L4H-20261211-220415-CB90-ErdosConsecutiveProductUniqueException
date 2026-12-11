@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $x$ and $k$, write the product of the $k$ consecutive integers immediately following $x$ as\n\n$$P_k(x)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd\\bigl(u_k(x),v_k(x)\\bigr)=1.$$",
+      "id": "consecutive-product",
+      "lean_fragment": "  let consecutiveProduct (x k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => x + i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $v_k(x)$ is squarefree, and every prime dividing $u_k(x)$ occurs in it with exponent at least two. Equivalently, $v_k(x)$ is the product of the primes whose exponent in $P_k(x)$ is exactly one, and $u_k(x)$ is the product of the prime powers whose exponent in $P_k(x)$ is at least two, taken with their full exponents.",
+      "id": "single-exponent-factor",
+      "lean_fragment": "  let singleExponentPart (x k : ℕ) : ℕ :=\n    ((consecutiveProduct x k).primeFactors.filter\n      (fun p => (consecutiveProduct x k).factorization p = 1)).prod (fun p => p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $v_k(x)$ is squarefree, and every prime dividing $u_k(x)$ occurs in it with exponent at least two. Equivalently, $v_k(x)$ is the product of the primes whose exponent in $P_k(x)$ is exactly one, and $u_k(x)$ is the product of the prime powers whose exponent in $P_k(x)$ is at least two, taken with their full exponents.",
+      "id": "repeated-prime-power-factor",
+      "lean_fragment": "  let repeatedPrimePowerPart (x k : ℕ) : ℕ :=\n    ((consecutiveProduct x k).primeFactors.filter\n      (fun p => 2 ≤ (consecutiveProduct x k).factorization p)).prod\n        (fun p => p ^ (consecutiveProduct x k).factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P_k(x)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd\\bigl(u_k(x),v_k(x)\\bigr)=1.$$",
+      "id": "coprime-decomposition",
+      "lean_fragment": "  let consecutiveProduct (x k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => x + i)\n  let singleExponentPart (x k : ℕ) : ℕ :=\n    ((consecutiveProduct x k).primeFactors.filter\n      (fun p => (consecutiveProduct x k).factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (x k : ℕ) : ℕ :=\n    ((consecutiveProduct x k).primeFactors.filter\n      (fun p => 2 ≤ (consecutiveProduct x k).factorization p)).prod\n        (fun p => p ^ (consecutiveProduct x k).factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős conjectured that for every positive starting value $x$ other than $23$, there is a positive length $k$ for which $v_k(x)>u_k(x)$.\n\n$$\\forall x\\in\\mathbb{Z}_{>0},\\quad x\\ne 23\\ \\Longrightarrow\\ \\exists k\\in\\mathbb{Z}_{>0},\\quad u_k(x)<v_k(x).$$",
+      "id": "unique-exception-conjecture",
+      "lean_fragment": "  ∀ x : ℕ, 1 ≤ x → x ≠ 23 → ∃ k : ℕ, 1 ≤ k ∧\n    repeatedPrimePowerPart x k < singleExponentPart x k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Definitions and assumptions\n\nAn empty product equals $1$.",
+      "id": "empty-product-convention",
+      "lean_fragment": "  let consecutiveProduct (x k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => x + i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-281c4798a421875bcf547b3c3710fc28c03b9ffe",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the conjectured uniqueness of the exceptional starting value using the prime multiplicities in each consecutive product.",
+      "credit": "Paul Erdős posed the conjecture in 1985. The Trureturing project of The Omega Institute formalized its refutation using the starting value forty-seven.",
+      "motivation": "Erdős examined whether the product of primes occurring exactly once can exceed the product of repeated prime powers for some length at each positive starting value other than twenty-three.",
+      "statement": "For positive integers $x$ and $k$, write the product of the $k$ consecutive integers immediately following $x$ as\n\n$$P_k(x)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd\\bigl(u_k(x),v_k(x)\\bigr)=1.$$\n\nThe factor $v_k(x)$ is squarefree, and every prime dividing $u_k(x)$ occurs in it with exponent at least two. Equivalently, $v_k(x)$ is the product of the primes whose exponent in $P_k(x)$ is exactly one, and $u_k(x)$ is the product of the prime powers whose exponent in $P_k(x)$ is at least two, taken with their full exponents.\n\nErdős conjectured that for every positive starting value $x$ other than $23$, there is a positive length $k$ for which $v_k(x)>u_k(x)$.\n\n$$\\forall x\\in\\mathbb{Z}_{>0},\\quad x\\ne 23\\ \\Longrightarrow\\ \\exists k\\in\\mathbb{Z}_{>0},\\quad u_k(x)<v_k(x).$$",
+      "title": "Erdős’s conjecture that 23 is the only exceptional starting value"
+    },
+    "zh": {
+      "contribution": "冻结命题按连续整数乘积中的素因子指数划分因子，形式化埃尔德什关于例外起点唯一性的猜想。",
+      "credit": "保罗·埃尔德什于一九八五年提出该猜想。The Omega Institute 的 Trureturing 项目用起点四十七给出了形式化否证。",
+      "motivation": "埃尔德什考察除二十三以外的每个正整数起点，是否都能选取一个正长度，使只出现一次的素数的乘积超过重复出现的素数幂的乘积。",
+      "statement": "给定正整数 $x$ 和 $k$，将紧接在 $x$ 之后的 $k$ 个连续整数的乘积写成\n\n$$P_k(x)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd\\bigl(u_k(x),v_k(x)\\bigr)=1.$$\n\n因子 $v_k(x)$ 无平方因子，且整除 $u_k(x)$ 的每个素数在 $u_k(x)$ 中的指数至少为二。等价地，$v_k(x)$ 是在 $P_k(x)$ 中指数恰为一的素数的乘积，而 $u_k(x)$ 是在 $P_k(x)$ 中指数至少为二的各素数幂按其完整指数取成的乘积。\n\n埃尔德什猜想，对每个不同于 $23$ 的正整数起点 $x$，都存在正整数长度 $k$，使得 $v_k(x)>u_k(x)$。\n\n$$\\forall x\\in\\mathbb{Z}_{>0},\\quad x\\ne 23\\ \\Longrightarrow\\ \\exists k\\in\\mathbb{Z}_{>0},\\quad u_k(x)<v_k(x).$$",
+      "title": "埃尔德什关于 23 是唯一起点反例的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220415-CB90-ErdosConsecutiveProductUniqueException",
+  "review_scope": {
+    "boundary_cases": "The upper endpoint of the product interval is included, length one is allowed, and the empty product has value one. The conjecture excludes exactly the starting value twenty-three from the positive domain.",
+    "correspondence": {
+      "conclusion": "For every permitted starting value, there exists a positive length at which the product of primes of exponent one strictly exceeds the product of the other prime powers.",
+      "correspondence": "The natural number lower bounds encode positivity. The inclusive interval and the two prime exponent filters give the factors defined in the paper, and the final comparison has the direction Erdős asks for.",
+      "definitions": "Multiply the consecutive positive integers immediately after the starting value. Split the resulting prime factorization according to whether a prime has exponent one or exponent at least two, retaining the full exponent.",
+      "hypotheses": "The starting value and length are positive integers, and the starting value considered in the conjecture differs from twenty-three.",
+      "reviewer": "site-review-0qgYLMSA7L32okb4UJP4Fsru7iQHH2EzWht3dlFKkBo",
+      "scope": "The target covers the uniqueness sentence on printed page 361. The assertion that twenty-three is a counterexample is reported in the paper. The least length threshold question and Equations Twenty-Two and Twenty-Three have their own source locations.",
+      "source_statement": "Paul Erdős’s 1985 article gives the coprime split in Equation Twenty-One and proposes that twenty-three is the only counterexample in the paragraph immediately following it."
+    },
+    "dependencies": "The target uses Mathlib finite products, natural number prime factors, and multiplicities. The upstream refutation is separately credited and will be checked by the topic repository proof workflow.",
+    "domains": "Starting values, lengths, product indices, and factors are natural numbers. The conjecture restricts the first two to positive values.",
+    "nonvacuity": "Starting value one and length one illustrate the strict comparison, while forty-seven is an admissible starting value for which the fixed disproof excludes all positive lengths.",
+    "preparer": "site-publication-281c4798a421875bcf547b3c3710fc28c03b9ffe",
+    "reviewer": "site-review-0qgYLMSA7L32okb4UJP4Fsru7iQHH2EzWht3dlFKkBo",
+    "source_sha256": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc",
+    "target_digest": "b603436e6963a9f129b81020838c2510739712a8e3034651ac2dba28164b4656"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 361, the paragraph following the factorization in Equation Twenty-One, at the sentence proposing twenty-three as the only counterexample.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. The Trureturing project formalized the refutation with starting value forty-seven.",
+    "revision": "281c4798a421875bcf547b3c3710fc28c03b9ffe",
+    "sha256": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc"
+  },
+  "source_digest": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc",
+  "sources": {
+    "README.md": {
+      "sha256": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let consecutiveProduct (x k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => x + i)\n  let singleExponentPart (x k : ℕ) : ℕ :=\n    ((consecutiveProduct x k).primeFactors.filter\n      (fun p => (consecutiveProduct x k).factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (x k : ℕ) : ℕ :=\n    ((consecutiveProduct x k).primeFactors.filter\n      (fun p => 2 ≤ (consecutiveProduct x k).factorization p)).prod\n        (fun p => p ^ (consecutiveProduct x k).factorization p)\n  ∀ x : ℕ, 1 ≤ x → x ≠ 23 → ∃ k : ℕ, 1 ≤ k ∧\n    repeatedPrimePowerPart x k < singleExponentPart x k\n",
+    "state": "preparing",
+    "target_digest": "b603436e6963a9f129b81020838c2510739712a8e3034651ac2dba28164b4656"
+  },
+  "target_id": "proposition"
+}

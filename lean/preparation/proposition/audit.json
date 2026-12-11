@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one contributes exactly the successor of the starting value. Length zero yields the empty product and is outside the conjectural witness domain.",
+      "clause": "consecutive-product",
+      "conclusion": "The local finite product is the consecutive product on the left side of Equation Twenty-One, from the successor of the starting value to the starting value plus the length.",
+      "definitions": "The inclusive interval starts at one and ends at the length, with the starting value added to each index.",
+      "dependencies": "The expression uses the Mathlib natural number interval and finite product over its indices.",
+      "hypotheses": "Positive starting value and positive length ensure a nonempty interval whose factors are all positive integers.",
+      "nonvacuity": "At starting value one and length one, the interval has one term and the product equals two.",
+      "quantifiers": "The product is defined at every pair of natural numbers and is used in the conjecture at positive starting values and positive lengths.",
+      "scope_and_credit": "Paul Erdős defines the consecutive product in his 1985 paper on printed page 361, Equation Twenty-One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty exponent-one filter contributes one. A prime of exponent two or larger lies outside this filter.",
+      "clause": "single-exponent-factor",
+      "conclusion": "Each retained prime occurs once in the resulting factor, giving Erdős’s squarefree factor in the coprime decomposition.",
+      "definitions": "The single-exponent factor multiplies one copy of each prime whose multiplicity in the consecutive product equals one.",
+      "dependencies": "This clause uses the prime factor set and the factorization function on the positive consecutive product.",
+      "hypotheses": "The consecutive product is positive, so its natural number factorization supplies the prime multiplicities used by the filter.",
+      "nonvacuity": "At starting value one and length one, the consecutive product is two and the single-exponent factor is two.",
+      "quantifiers": "At each admissible starting value and length, the filter considers all prime factors of that pair’s consecutive product.",
+      "scope_and_credit": "The definition comes from Erdős’s discussion of the squarefree factor immediately after Equation Twenty-One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity two qualifies with the entire square. An empty repeated-prime-power filter contributes the identity one.",
+      "clause": "repeated-prime-power-factor",
+      "conclusion": "The filtered product retains all higher prime powers and places each of them wholly in the repeated-prime-power factor.",
+      "definitions": "The filter retains primes with multiplicity at least two and the corresponding term is raised to its full multiplicity.",
+      "dependencies": "The definition uses the same consecutive product and prime factorization as the single-exponent part.",
+      "hypotheses": "Positivity of the consecutive product lets each prime factor have positive multiplicity in the natural number factorization.",
+      "nonvacuity": "Starting value three and length one give the product four and the repeated-prime-power factor four.",
+      "quantifiers": "The repeated-prime-power factor is defined for each starting value and length using that pair’s prime factorization.",
+      "scope_and_credit": "The repeated-prime-power factor is Erdős’s complementary factor in Equation Twenty-One on printed page 361.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A part equal to one has empty prime support, so both the product identity and coprimality continue to hold.",
+      "clause": "coprime-decomposition",
+      "conclusion": "The two parts multiply to the consecutive product, and their disjoint prime supports make their greatest common divisor one.",
+      "definitions": "The two filters partition the positive prime multiplicities into exactly one and at least two, assigning each entire prime power to its designated side.",
+      "dependencies": "The product identity and coprimality follow from the chosen factorization filters and are explanatory consequences of the definitions in the target.",
+      "hypotheses": "Every factor of the consecutive product is positive, so its full prime factorization reconstructs the same product.",
+      "nonvacuity": "Starting value eleven and length one give product twelve, with repeated factor four and single-exponent factor three.",
+      "quantifiers": "The factorization description applies to every positive starting value and every positive length.",
+      "scope_and_credit": "Erdős states the coprime factorization and its uniqueness in Equation Twenty-One. The target uses its canonical prime-exponent split.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the starting-value and witness domains. The stated exception twenty-three is excluded, while starting value forty-seven is included.",
+      "clause": "unique-exception-conjecture",
+      "conclusion": "The repeated-prime-power factor is strictly smaller than the single-exponent factor, as required by the proposed uniqueness of the exception.",
+      "definitions": "The two parts in the final inequality are the canonical factors of the same consecutive product with the chosen starting value and length.",
+      "dependencies": "The proposition uses the three local definitions. The independently credited Trureturing declaration proves its negation after unfolding the corresponding definitions.",
+      "hypotheses": "The starting value and witness length are each at least one, and the starting value differs from twenty-three.",
+      "nonvacuity": "The hypotheses are inhabited, for example by starting value one. Starting value forty-seven satisfies them and the fixed refutation rules out every positive witness length.",
+      "quantifiers": "First quantify universally over the starting value, then existentially over the length after the positive-starting-value and exclusion hypotheses.",
+      "scope_and_credit": "The conjecture is Erdős’s sentence immediately before the separate Equation Twenty-Two conjecture. Trureturing supplied the disproof using forty-seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty interval occurs at length zero. At positive length either of the prime-factor filters may still be empty.",
+      "clause": "empty-product-convention",
+      "conclusion": "The interval product and both prime-factor products yield one on empty index sets, exactly as in the frozen assumptions.",
+      "definitions": "The multiplication identity in the natural numbers is one, which is the value of a finite product over an empty set.",
+      "dependencies": "The convention is inherited directly from Finset.prod for natural number multiplication and is shared with the fixed upstream definitions.",
+      "hypotheses": "The stated convention requires no extra mathematical hypothesis beyond using the usual natural number finite product.",
+      "nonvacuity": "At starting value one and length one, the repeated-prime-power filter is empty even though the underlying consecutive product is two.",
+      "quantifiers": "The empty product convention applies to each finite product used in the Lean definitions whenever its indexing set is empty.",
+      "scope_and_credit": "The README makes explicit the usual convention implicit in Erdős’s factorization, including when one part has no prime factors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36053549314b3942cabd1ae61c2f4c2c92c01ee1e5e44379e2126be5bf8c6cee",
+  "repository": "lean4human/L4H-20261211-220415-CB90-ErdosConsecutiveProductUniqueException",
+  "reviewer_operation": "site-review-0qgYLMSA7L32okb4UJP4Fsru7iQHH2EzWht3dlFKkBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The consecutive product and both prime-exponent parts in Equation Twenty-One are represented in Lean. Their product and coprimality follow from the disjoint exponent classes, and the finite products implement the stated empty product convention. Erdős treats twenty-three as an established counterexample and conjectures that every other positive starting value admits a positive length with strict single-exponent dominance. The frozen quantifiers and comparison capture that complete conjectural assertion. The following Equation Twenty-Two asks for a length threshold and a length-dependent starting threshold and is a separate conjecture.",
+  "source_digest": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc",
+  "target_id": "proposition"
+}
