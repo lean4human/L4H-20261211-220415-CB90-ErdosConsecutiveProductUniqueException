@@ -24,6 +24,30 @@
           "value": "这条猜想追问，除所提出的例外起点外，是否对每个正整数起点都能选取一个长度，使指数恰为一的素数乘积超过其余素数幂的乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "The upper endpoint of the product interval is included, length one is allowed, and the empty product has value one. The conjecture excludes exactly the starting value twenty-three from the positive domain.",
+        "correspondence": {
+          "conclusion": "For every permitted starting value, there exists a positive length at which the product of primes of exponent one strictly exceeds the product of the other prime powers.",
+          "correspondence": "The natural number lower bounds encode positivity. The inclusive interval and the two prime exponent filters give the factors defined in the paper, and the final comparison has the direction Erdős asks for.",
+          "definitions": "Multiply the consecutive positive integers immediately after the starting value. Split the resulting prime factorization according to whether a prime has exponent one or exponent at least two, retaining the full exponent.",
+          "hypotheses": "The starting value and length are positive integers, and the starting value considered in the conjecture differs from twenty-three.",
+          "reviewer": "site-review-0qgYLMSA7L32okb4UJP4Fsru7iQHH2EzWht3dlFKkBo",
+          "scope": "The target covers the uniqueness sentence on printed page 361. The assertion that twenty-three is a counterexample is reported in the paper. The least length threshold question and Equations Twenty-Two and Twenty-Three have their own source locations.",
+          "source_statement": "Paul Erdős’s 1985 article gives the coprime split in Equation Twenty-One and proposes that twenty-three is the only counterexample in the paragraph immediately following it."
+        },
+        "dependencies": "The target uses Mathlib finite products, natural number prime factors, and multiplicities. The upstream refutation is separately credited and will be checked by the topic repository proof workflow.",
+        "domains": "Starting values, lengths, product indices, and factors are natural numbers. The conjecture restricts the first two to positive values.",
+        "evidence": {
+          "audit_sha256": "afdec9f7158d13acb76becbf621a2e8413a20bf3bc87f305fb66b6cb219dee44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36053549314b3942cabd1ae61c2f4c2c92c01ee1e5e44379e2126be5bf8c6cee"
+        },
+        "nonvacuity": "Starting value one and length one illustrate the strict comparison, while forty-seven is an admissible starting value for which the fixed disproof excludes all positive lengths.",
+        "preparer": "site-publication-281c4798a421875bcf547b3c3710fc28c03b9ffe",
+        "reviewer": "site-review-0qgYLMSA7L32okb4UJP4Fsru7iQHH2EzWht3dlFKkBo",
+        "source_sha256": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc",
+        "target_digest": "b603436e6963a9f129b81020838c2510739712a8e3034651ac2dba28164b4656"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "281c4798a421875bcf547b3c3710fc28c03b9ffe",
         "sha256": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b603436e6963a9f129b81020838c2510739712a8e3034651ac2dba28164b4656"
     }
   }
