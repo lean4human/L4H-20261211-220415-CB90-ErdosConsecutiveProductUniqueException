@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220415-CB90-ErdosConsecutiveProductUniqueException",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $x$ and $k$, write the product of the $k$ consecutive integers immediately following $x$ as\n\n$$P_k(x)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd\\bigl(u_k(x),v_k(x)\\bigr)=1.$$\n\nThe factor $v_k(x)$ is squarefree, and every prime dividing $u_k(x)$ occurs in it with exponent at least two. Equivalently, $v_k(x)$ is the product of the primes whose exponent in $P_k(x)$ is exactly one, and $u_k(x)$ is the product of the prime powers whose exponent in $P_k(x)$ is at least two, taken with their full exponents.\n\nErdős conjectured that for every positive starting value $x$ other than $23$, there is a positive length $k$ for which $v_k(x)>u_k(x)$.\n\n$$\\forall x\\in\\mathbb{Z}_{>0},\\quad x\\ne 23\\ \\Longrightarrow\\ \\exists k\\in\\mathbb{Z}_{>0},\\quad u_k(x)<v_k(x).$$",
+          "title": "Erdős’s conjecture that 23 is the only exceptional starting value",
+          "value": "The conjecture asks whether primes of multiplicity one can outweigh the remaining prime powers at some length for every positive starting value outside the proposed exception."
+        },
+        "zh": {
+          "statement": "给定正整数 $x$ 和 $k$，将紧接在 $x$ 之后的 $k$ 个连续整数的乘积写成\n\n$$P_k(x)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd\\bigl(u_k(x),v_k(x)\\bigr)=1.$$\n\n因子 $v_k(x)$ 无平方因子，且整除 $u_k(x)$ 的每个素数在 $u_k(x)$ 中的指数至少为二。等价地，$v_k(x)$ 是在 $P_k(x)$ 中指数恰为一的素数的乘积，而 $u_k(x)$ 是在 $P_k(x)$ 中指数至少为二的各素数幂按其完整指数取成的乘积。\n\n埃尔德什猜想，对每个不同于 $23$ 的正整数起点 $x$，都存在正整数长度 $k$，使得 $v_k(x)>u_k(x)$。\n\n$$\\forall x\\in\\mathbb{Z}_{>0},\\quad x\\ne 23\\ \\Longrightarrow\\ \\exists k\\in\\mathbb{Z}_{>0},\\quad u_k(x)<v_k(x).$$",
+          "title": "埃尔德什关于 23 是唯一起点反例的猜想",
+          "value": "这条猜想追问，除所提出的例外起点外，是否对每个正整数起点都能选取一个长度，使指数恰为一的素数乘积超过其余素数幂的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 361, the paragraph following the factorization in Equation Twenty-One, at the sentence proposing twenty-three as the only counterexample.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. The Trureturing project formalized the refutation with starting value forty-seven.",
+        "revision": "281c4798a421875bcf547b3c3710fc28c03b9ffe",
+        "sha256": "6f8d0d80d965db7d9feac0a760ed65a41fbd26bf04ea6418f1c277c33066ebcc"
+      },
+      "state": "preparing",
+      "target_digest": "b603436e6963a9f129b81020838c2510739712a8e3034651ac2dba28164b4656"
+    }
+  }
 }
